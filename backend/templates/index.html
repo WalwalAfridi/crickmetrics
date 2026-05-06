@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CrickMetrics{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>CrickMetrics</h2>
+            <p>The ultimate professional Cricket League Management System. Track stats, manage teams, and dominate the league.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+                {% if not session.get('user_id') %}
+                    <a href="{{ url_for('login_page') }}" class="btn btn-outline">Login to System</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section style="padding: 4rem 0;">
+        <div class="container">
+            <h2>Powerful Features</h2>
+            <div class="features-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Player Management</h3>
+                    <p>Browse and manage player profiles, statistics, and career records with ease.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Team Management</h3>
+                    <p>View team information, budgets, and performance metrics across seasons.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Match Tracking</h3>
+                    <p>Track match results, detailed statistics, and venue information in real-time.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>League Standings</h3>
+                    <p>Stay updated with current standings, points, and net run rates for all teams.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Auctions</h3>
+                    <p>Manage player auctions and contract information for every season.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Statistics</h3>
+                    <p>Access comprehensive batting and bowling statistics for every player.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PSL Info Section -->
+    <section style="padding: 4rem 0; background: rgba(255, 255, 255, 0.02);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div>
+                    <h2 style="text-align: left; margin-bottom: 1.5rem;">Pakistan Super League</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">CrickMetrics contains comprehensive data from Pakistan Super League (PSL) seasons 1-9 (2016-2024), providing deep insights into one of the world's most exciting cricket leagues.</p>
+                    <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: var(--accent-primary);">✓</span> 6 PSL Teams</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: var(--accent-primary);">✓</span> 24+ Pro Players</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: var(--accent-primary);">✓</span> 9 Complete Seasons</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><span style="color: var(--accent-primary);">✓</span> 8 Global Venues</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: linear-gradient(135deg, var(--bg-card), rgba(56, 189, 248, 0.1)); border-color: var(--accent-primary);">
+                    <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin: 0;">
+                        <div class="stat-card" style="padding: 1rem;">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Teams</div>
+                        </div>
+                        <div class="stat-card" style="padding: 1rem;">
+                            <div class="stat-number">24+</div>
+                            <div class="stat-label">Players</div>
+                        </div>
+                        <div class="stat-card" style="padding: 1rem;">
+                            <div class="stat-number">9</div>
+                            <div class="stat-label">Seasons</div>
+                        </div>
+                        <div class="stat-card" style="padding: 1rem;">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Venues</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>League Dashboard</h2>
+        <p>Overview of the Pakistan Super League statistics and management</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="card stat-card">
+            <div class="stat-number">{{ stats.teams }}</div>
+            <div class="stat-label">Total Teams</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-number">{{ stats.players }}</div>
+            <div class="stat-label">Active Players</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-number">{{ stats.seasons }}</div>
+            <div class="stat-label">Seasons Tracked</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-number">{{ stats.venues }}</div>
+            <div class="stat-label">Global Venues</div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+        <!-- Main Info -->
+        <div class="card">
+            <h3 style="margin-bottom: 1.5rem; color: var(--accent-primary);">System Overview</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Welcome to the CrickMetrics management portal. As a <strong>{{ session.get('role') }}</strong>, you have access to the following capabilities:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 1.5rem; border-radius: 0.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">Data Visualization</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">View comprehensive league standings, match results, and player statistics across all PSL seasons.</p>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 1.5rem; border-radius: 0.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">Auction Tracking</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Monitor player contracts, team budgets, and auction history for strategic analysis.</p>
+                </div>
+            </div>
+            
+            {% if session.get('role') == 'admin' %}
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-primary); border-radius: 0.5rem;">
+                <h4 style="color: var(--accent-primary); margin-bottom: 0.5rem;">Admin Privileges Active</h4>
+                <p style="font-size: 0.9rem;">You can now add, edit, and delete records across the system. Look for the "Admin Actions" sections on each page.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card" style="background: linear-gradient(to bottom, var(--bg-card), rgba(129, 140, 248, 0.05));">
+            <h3 style="margin-bottom: 1.5rem;">Quick Actions</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <a href="{{ url_for('players') }}" class="btn btn-outline" style="text-align: center;">Browse Players</a>
+                <a href="{{ url_for('teams') }}" class="btn btn-outline" style="text-align: center;">View Teams</a>
+                <a href="{{ url_for('matches') }}" class="btn btn-outline" style="text-align: center;">Match Results</a>
+                <a href="{{ url_for('standings') }}" class="btn btn-outline" style="text-align: center;">Points Table</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

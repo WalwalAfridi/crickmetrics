@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CrickMetrics{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="{% if session.get('role') == 'admin' %}admin-active{% endif %}">
+    <nav>
+        <div class="container">
+            <a href="{{ url_for('index') }}" style="text-decoration: none;"><h1>🏏 CrickMetrics</h1></a>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('players') }}">Players</a></li>
+                <li><a href="{{ url_for('teams') }}">Teams</a></li>
+                <li><a href="{{ url_for('matches') }}">Matches</a></li>
+                <li><a href="{{ url_for('standings') }}">Standings</a></li>
+                <li><a href="{{ url_for('auctions') }}">Auctions</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('logout') }}" class="btn btn-outline" style="padding: 0.4rem 1rem;">Logout ({{ session.get('username') }})</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login_page') }}" class="btn btn-primary" style="padding: 0.4rem 1rem;">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 CrickMetrics - Cricket League Management System</p>
+            <p>Pakistan Super League Data (2016-2024)</p>
+            <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.6;">Built with PostgreSQL, Python/Flask, and HTML/CSS</p>
+        </div>
+    </footer>
+</body>
+</html>

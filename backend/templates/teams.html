@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Teams - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>PSL Franchises</h2>
+        <p>The six powerhouse teams of the Pakistan Super League</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card-grid">
+        {% for team in teams %}
+        <div class="card" style="border-top: 4px solid var(--accent-secondary);">
+            <h3 style="margin-bottom: 1rem; color: var(--accent-primary);">{{ team.name }}</h3>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                <p>🏟️ <strong>Home:</strong> {{ team.home_ground }}</p>
+                <p>👤 <strong>Owner:</strong> {{ team.owner }}</p>
+                <p>📅 <strong>Founded:</strong> {{ team.founded_year }}</p>
+                <p>💰 <strong>Budget:</strong> ${{ "{:,.0f}".format(team.budget) if team.budget else "N/A" }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

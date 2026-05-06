@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Auctions - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>Auction History</h2>
+        <p>Track player acquisitions and team budget allocations</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card-grid">
+        {% for auction in auctions %}
+        <div class="card" style="border-left: 4px solid var(--accent-vibrant);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 style="color: var(--accent-vibrant);">PSL {{ auction.season_year }} Auction</h3>
+                <span class="badge badge-primary">{{ auction.auction_date }}</span>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">The official player draft for the {{ auction.season_year }} season of the Pakistan Super League.</p>
+            <div style="background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 0.5rem;">
+                <p style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">Total Purse</p>
+                <p style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">${{ "{:,.0f}".format(auction.total_budget) if auction.total_budget else "N/A" }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

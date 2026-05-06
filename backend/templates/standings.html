@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Standings - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>League Standings</h2>
+        <p>Current rankings and performance metrics</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Season Selector Dropdown -->
+    <div style="margin-bottom: 2rem; text-align: center;">
+        <label for="season-select" style="margin-right: 1rem; font-weight: bold;">Select Season:</label>
+        <select id="season-select" style="padding: 0.5rem 1rem; border-radius: 8px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); cursor: pointer;">
+            {% for season in seasons %}
+                <option value="{{ season.year }}" {% if season.year|string == selected_season %}selected{% endif %}>
+                    PSL {{ season.year }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Team</th>
+                    <th>Played</th>
+                    <th>Wins</th>
+                    <th>Losses</th>
+                    <th>Points</th>
+                    <th>NRR</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in standings %}
+                <tr>
+                    <td style="font-weight: 700;">{{ loop.index }}</td>
+                    <td style="font-weight: 700; color: var(--accent-primary);">{{ row.team_name }}</td>
+                    <td>{{ row.matches_played }}</td>
+                    <td style="color: var(--success);">{{ row.wins }}</td>
+                    <td style="color: var(--danger);">{{ row.losses }}</td>
+                    <td style="font-weight: 800;">{{ row.points }}</td>
+                    <td style="font-family: monospace; color: var(--text-secondary);">{{ row.net_run_rate }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if not standings %}
+        <p style="text-align: center; padding: 2rem;">No standings available for PSL {{ selected_season }}</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.getElementById('season-select').addEventListener('change', function() {
+        var selectedSeason = this.value;
+        window.location.href = '/standings?season=' + selectedSeason;
+    });
+</script>
+{% endblock %}

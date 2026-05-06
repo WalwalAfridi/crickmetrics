@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Login - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>Welcome Back</h2>
+        <p>Login to access your CrickMetrics dashboard</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="auth-container">
+        <div class="auth-card">
+            {% if error %}
+                <div style="background: rgba(248, 113, 113, 0.1); color: var(--danger); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid rgba(248, 113, 113, 0.2);">
+                    {{ error }}
+                </div>
+            {% endif %}
+            
+            <form action="{{ url_for('login_page') }}" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">Sign In</button>
+            </form>
+            
+            <div style="margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                <p>Demo Accounts:</p>
+                <p style="margin-top: 0.5rem;"><span class="badge badge-primary">Admin:</span> admin / admin123</p>
+                <p style="margin-top: 0.25rem;"><span class="badge badge-success">User:</span> user / user123</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Matches - CrickMetrics{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 4rem 0 2rem;">
+    <div class="container">
+        <h2>Match Center</h2>
+        <p>Recent results and historical match data</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Season</th>
+                    <th>Matchup</th>
+                    <th>Score</th>
+                    <th>Venue</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in matches %}
+                <tr>
+                    <td style="font-size: 0.85rem; color: var(--text-secondary);">{{ match.match_date.strftime('%Y-%m-%d') if match.match_date else 'N/A' }}</td>
+                    <td><span class="badge badge-primary">PSL {{ match.season_year }}</span></td>
+                    <td style="font-weight: 600;">{{ match.team1_name }} vs {{ match.team2_name }}</td>
+                    <td style="font-family: monospace; color: var(--accent-primary);">{{ match.team1_score }} - {{ match.team2_score }}</td>
+                    <td style="font-size: 0.9rem;">{{ match.venue_name }}</td>
+                    <td><span class="badge badge-success">{{ match.result }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
